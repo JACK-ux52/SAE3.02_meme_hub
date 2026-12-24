@@ -1,0 +1,13 @@
+SERVER_HOST = "127.0.0.1"
+SERVER_PORT = 52300
+ENDING_MSG = "q"
+BUFFER_SIZE = 1024
+END_PASS = "end"
+ACCEPT_TIMEOUT = 1.0
+PATH_IMAGES = "documents/images"
+PATH_TEXT = "documents/txt"
+PATH_PDF = "documents/pdf"
+PATH_HTML = "documents/html"
+PATH_VID = "documents/video"
+PATH_XLSX = "documents/xlsx"
+MSG_SEP = "|"
