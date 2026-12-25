@@ -1,13 +1,12 @@
 from pathlib import Path
 
-returned_list = []
-word_writed = []
 final_list = []
 match_start = 0
 match_end = 0
 result = []
 
-def list():
+def list_files():
+    returned_list = []
     for p in Path("documents").iterdir():
         if p.is_dir():
             for dos in p.iterdir():
@@ -17,7 +16,8 @@ def list():
             returned_list.append(p)
     return returned_list
 
-def recherche(word):
+def recherche(returned_list, word):
+    word_writed = []
     for file_path in returned_list:
         if word.lower() in file_path.name.lower():
             word_writed.append(file_path)
@@ -33,8 +33,8 @@ def sort(w):
     return result
 
 def affichage(wo):
-    list()
-    recherche(wo)
+    fichier = list_files()
+    trouvee = recherche(fichier, wo)
     result = sort(wo)
     for file_path in result:
         start, end = match(file_path, wo)
