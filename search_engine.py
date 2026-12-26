@@ -1,10 +1,5 @@
 from pathlib import Path
 
-final_list = []
-match_start = 0
-match_end = 0
-result = []
-
 def list_files():
     returned_list = []
     p = Path('documents')
