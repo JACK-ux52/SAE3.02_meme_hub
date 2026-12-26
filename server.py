@@ -1,6 +1,6 @@
 import socket
 import threading
-import search_engine
+from search_engine import search
 import config
 
 users = []
