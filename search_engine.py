@@ -23,12 +23,12 @@ def recherche(returned_list, word):
             word_writed.append(file_path)
     return word_writed
 
-def match(file_path, w):
+def match(file_path, word):
     match_start = file_path.name.lower().find(w.lower())
     match_end = match_start + len(w)
     return match_start, match_end
 
-def sort(w):
+def sort_files(word_writed, word):
     return result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
 
 def affichage(wo):
