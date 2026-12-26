@@ -3,13 +3,6 @@ import threading
 import search_engine
 import config
 
-SERVER_HOST = "127.0.0.1"
-SERVER_PORT = 52300
-ENDING_MSG = "q"
-BUFFER_SIZE = 1024
-END_PASS = "end"
-ACCEPT_TIMEOUT = 1.0
-
 users = []
 
 def discussion(connection: socket.socket, address: str):
