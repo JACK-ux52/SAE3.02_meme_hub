@@ -3,7 +3,7 @@ from pathlib import Path
 def list_files():
     returned_list = []
     p = Path('documents')
-    returned_list.append(list(p.glob('*'))
+    returned_list.append(list(p.glob('*')))
     return returned_list
 
 def search_files(returned_list, word):
