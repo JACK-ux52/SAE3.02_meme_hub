@@ -31,10 +31,10 @@ def match(file_path, word):
 def sort_files(word_writed, word):
     return result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
 
-def affichage(wo):
+def affichage(word):
     fichier = list_files()
-    trouvee = recherche(fichier, wo)
-    result = sort(wo)
+    trouves = recherche(fichier, word)
+    result = sort_files(trouves,word)
     for file_path in result:
         start, end = match(file_path, wo)
         print(f"{file_path.as_posix()}|{start}|{end}")
