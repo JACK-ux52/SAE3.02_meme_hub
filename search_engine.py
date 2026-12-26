@@ -29,8 +29,7 @@ def match(file_path, w):
     return match_start, match_end
 
 def sort(w):
-    result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
-    return result
+    return result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
 
 def affichage(wo):
     fichier = list_files()
