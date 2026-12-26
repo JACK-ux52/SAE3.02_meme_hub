@@ -18,7 +18,8 @@ def discussion(connection: socket.socket, address: str):
         if client_msg == ENDING_MSG:
             break
         print(f"[Client {address[0]}:{address[1]}] {client_msg}")
-        server_msg = client_msg
+ 
+        server_msg = search(client_msg)
         connection.send(server_msg.encode("utf8"))
     remove(connection, address)
 
