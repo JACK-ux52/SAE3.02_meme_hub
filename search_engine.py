@@ -14,6 +14,7 @@ def search_files(returned_list, word):
     return word_writed
 
 def sort_files(word_writed, word):
+    result = []
     return result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
 
 def search(word):
