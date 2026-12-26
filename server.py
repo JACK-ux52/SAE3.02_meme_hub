@@ -1,5 +1,7 @@
 import socket
 import threading
+import search_engine
+import config
 
 SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 52300
