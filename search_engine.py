@@ -7,13 +7,8 @@ result = []
 
 def list_files():
     returned_list = []
-    for p in Path("documents").iterdir():
-        if p.is_dir():
-            for dos in p.iterdir():
-                if dos.is_file():
-                    returned_list.append(dos)
-        elif p.is_file():
-            returned_list.append(p)
+    p = Path('documents')
+    returned_list.append(list(p.glob('*'))
     return returned_list
 
 def recherche(returned_list, word):
