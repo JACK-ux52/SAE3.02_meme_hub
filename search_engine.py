@@ -11,7 +11,7 @@ def list_files():
     returned_list.append(list(p.glob('*'))
     return returned_list
 
-def recherche(returned_list, word):
+def search_files(returned_list, word):
     word_writed = []
     for file_path in returned_list:
         if word.lower() in file_path.name.lower():
@@ -21,7 +21,7 @@ def recherche(returned_list, word):
 def sort_files(word_writed, word):
     return result = sorted(word_writed, key=lambda k: (k.name.lower().find(w.lower()), k.name.lower()))
 
-def affichage(word):
+def search(word):
     fichier = list_files()
     trouves = recherche(fichier, word)
     tries = sort_files(trouves,word)
@@ -31,4 +31,4 @@ def affichage(word):
         print(f"{file_path.as_posix()}|{start}|{end}")
 
 if __name__ == "__main__":
-    affichage("TEST")
+    search("TEST")
