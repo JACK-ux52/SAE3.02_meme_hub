@@ -6,34 +6,37 @@ import config
 users = []
 
 def discussion(connection: socket.socket, address: str):
-    """_summary_
+    abrupt = False
+    try:
+        while True:
+            client_msg = connection.recv(config.BUFFER_SIZE).decode("utf8")
+            if not client_msg:
+                abrupt = True
+                break
+            if client_msg == config.ENDING_MSG:
+                break
 
-    Args:
-        connection (socket.socket): _description_
-        address (str): _description_
-    """
-    client_msg =""
-    while client_msg != config.ENDING_MSG:
-        client_msg = connection.recv(config.BUFFER_SIZE).decode("utf8")
-        if client_msg == config.ENDING_MSG:
-            break
-        print(f"[Client {address[0]}:{address[1]}] {client_msg}")
- 
-        server_msg = search(client_msg)
-        connection.send(server_msg.encode("utf8"))
-    remove(connection, address)
+            print(f"[Client {address[0]}:{address[1]}] {client_msg}")
+            server_msg = search(client_msg)
+            connection.send(server_msg.encode("utf8"))
+    except (ConnectionResetError, BrokenPipeError, OSError):
+        abrupt = True
+    finally:
+        remove(connection, address, abrupt)
 
-def remove(connection: socket.socket, address: str):
-    """ Remove a client connection (He/she has typed ENDING_MSG)
 
-    Args:
-        connection (socket.socket): _description_
-        address (str): _description_
-    """
-    users.remove(connection)
-    print(f"[Serveur] Client {address[0]}:{address[1]} has been disconnected.")
+def remove(connection: socket.socket, address: str, abrupt: bool = False):
+    if connection in users:
+        users.remove(connection)
+
+    if abrupt:
+        print(f"[Server] Client {address[0]}:{address[1]} disconnected abruptly.")
+    else:
+        print(f"[Server] Client {address[0]}:{address[1]} has been disconnected.")
+
     connection.close()
-    disconnect()
+    if not users:
+        disconnect()
 
 def disconnect():
     """After ask a question, disconnect or not the server
@@ -59,8 +62,8 @@ def server():
                 continue
             print(f"[Server] Client {address[0]}:{address[1]} has just connected")
             users.append(connection)
-            server_msg = f"You're connected to the server. What is your message ?" +\
-                f" ({config.ENDING_MSG} for whom)"
+            server_msg = f"You're connected to the server. What is your message ?" + \
+                f"({config.ENDING_MSG} for whom)"
             connection.send(server_msg.encode("utf-8"))
             threading.Thread(target=discussion, args=[connection, address]).start()
 
